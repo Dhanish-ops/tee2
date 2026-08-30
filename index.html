@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BEHIND THE SCROLL — AI Algorithm Telemetry & Experiment</title>
+    <meta
+      name="description"
+      content="Interactive cybernetic experiment demonstrating real-time social media recommendation engines and behavioral pattern recognition."
+    />
+    <!-- Premium Google Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="animations.css" />
+  </head>
+  <body>
+    <!-- Ambient Background FX -->
+    <div class="page-glow"></div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+    <div id="particlesContainer" class="particles-container" aria-hidden="true"></div>
+    <svg id="dataStreamsOverlay" class="data-streams-overlay" aria-hidden="true"></svg>
+    <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- LANDING / HERO SECTION -->
+    <section id="landing" class="landing reveal-on-scroll">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark">
+            <span class="mark-core"></span>
+            BTS
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">BEHIND THE SCROLL</span>
+            <span class="brand-sub">AI SIGNAL TELEMETRY</span>
+          </div>
+        </div>
+        <div class="header-pills">
+          <span class="eyebrow-mini"><span class="pulse-dot"></span> AI EXPERIMENT v2.5</span>
+        </div>
+      </header>
+
+      <div id="observationOverlay" class="observation-overlay hidden" aria-live="polite">
+        <div class="observation-card">
+          <div class="card-glow"></div>
+          <span class="observation-badge">SYSTEM OBSERVATION INITIATED</span>
+          <div class="status-live"><span class="live-dot"></span> TELEMETRY ACTIVE</div>
+          <p>Analyzing real-time behavioral signals, dwell duration, and interaction vectors...</p>
+        </div>
+      </div>
+
+      <div class="landing-inner">
+        <div class="hero-copy">
+          <div class="hero-tag">
+            <span class="tag-icon">⚡</span>
+            <span>EXPERIMENT / SOCIAL RECO-SYSTEMS</span>
+          </div>
+          <h1>BEHIND THE SCROLL</h1>
+          <h2>See how the algorithm decodes your mind.</h2>
+          <p class="lede">
+            Every scroll sends a neural signal. Every pause leaves a digital footprint. Step inside the feed and watch your invisible profile construct itself in real time.
+          </p>
+
+          <div class="cta-wrap">
+            <button id="startExperiment" class="primary-button" type="button">
+              <span class="btn-glow"></span>
+              <span class="btn-text">START THE EXPERIMENT →</span>
+            </button>
+          </div>
+
+          <div class="signal-flow" aria-label="User signal flow demonstration">
+            <div class="flow-step"><span class="flow-num">01</span><span>USER ACTION</span></div>
+            <span class="arrow">→</span>
+            <div class="flow-step"><span class="flow-num">02</span><span>SIGNALS</span></div>
+            <span class="arrow">→</span>
+            <div class="flow-step"><span class="flow-num">03</span><span>NEURAL MODEL</span></div>
+            <span class="arrow">→</span>
+            <div class="flow-step"><span class="flow-num">04</span><span>ADAPTIVE FEED</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="cyber-frame-corner top-left"></div>
+          <div class="cyber-frame-corner top-right"></div>
+          <div class="cyber-frame-corner bottom-left"></div>
+          <div class="cyber-frame-corner bottom-right"></div>
+
+          <div class="algorithm-core-container">
+            <svg class="algorithm-core" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <filter id="algorithmGlow">
+                  <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                  <feMerge>
+                    <feMergeNode in="coloredBlur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <linearGradient id="coreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D9FF4A" stop-opacity="0.9" />
+                  <stop offset="50%" stop-color="#00F0FF" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#FF2A85" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(217,255,74,0.25)" stroke-width="1.5" stroke-dasharray="8 4" class="algo-ring-outer" />
+              <circle cx="100" cy="100" r="65" fill="none" stroke="rgba(0,240,255,0.3)" stroke-width="2" class="algo-ring-inner" />
+              <circle cx="100" cy="100" r="38" fill="url(#coreGradient)" class="algo-core-center" filter="url(#algorithmGlow)" />
+              <g class="algo-particles">
+                <circle cx="100" cy="20" r="3.5" fill="#D9FF4A" class="algo-particle" />
+                <circle cx="180" cy="100" r="3.5" fill="#00F0FF" class="algo-particle" />
+                <circle cx="100" cy="180" r="3.5" fill="#FF2A85" class="algo-particle" />
+                <circle cx="20" cy="100" r="3.5" fill="#D9FF4A" class="algo-particle" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="mini-console">
+            <div class="mini-console-header">
+              <span class="dot dot-green"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-red"></span>
+              <span class="console-title">LIVE ALGO FEED</span>
+            </div>
+            <div class="mini-window">
+              <div class="mini-card mini-card-top">
+                <span class="mini-tag">NEURAL MATCH</span>
+                <strong>78% AFFINITY</strong>
+              </div>
+              <div class="mini-bars">
+                <div class="bar-row"><span style="width: 82%"></span></div>
+                <div class="bar-row"><span style="width: 64%" class="cyan"></span></div>
+                <div class="bar-row"><span style="width: 91%" class="pink"></span></div>
+              </div>
+              <div class="mini-feed-row">
+                <span>Engagement Signals</span>
+                <strong class="neon-text">+14 pts</strong>
+              </div>
+              <div class="mini-feed-row">
+                <span>Dwell Velocity</span>
+                <strong class="cyan-text">3.8s/post</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="core-node"><span class="node-pulse"></span>USER</div>
+          <div class="data-node node-a">LIKE <span class="val">+8</span></div>
+          <div class="data-node node-b">WATCH <span class="val">+5</span></div>
+          <div class="data-node node-c">SHARE <span class="val">+12</span></div>
+          <div class="signal-rail rail-a"></div>
+          <div class="signal-rail rail-b"></div>
+          <div class="signal-rail rail-c"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIMENT SECTION -->
+    <main id="experiment" class="experiment hidden reveal-on-scroll">
+      <!-- CONTROL BAR TELEMETRY -->
+      <div class="status-bar" aria-live="polite">
+        <div class="status-item">
+          <span class="status-label">ENGINE STATUS</span>
+          <strong class="status-val green"><span class="status-dot"></span> ONLINE</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-label">SIGNALS LOGGED</span>
+          <strong id="statusSignals" class="status-val neon">0</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-label">PROFILE SCORE</span>
+          <strong id="statusProfile" class="status-val cyan">20%</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-label">DOMINANT VECTOR</span>
+          <strong id="statusPrediction" class="status-val yellow">BALANCED</strong>
+        </div>
+        <div class="status-item">
+          <span class="status-label">FEED STATE</span>
+          <strong id="statusFeed" class="status-val pink">PERSONALIZED</strong>
+        </div>
+        <button id="resetExperiment" class="reset-button" type="button">
+          <span class="reset-icon">↻</span> RESET EXPERIMENT
+        </button>
+      </div>
+
+      <div class="experiment-shell">
+        <!-- FEED COLUMN -->
+        <section class="feed-column">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">REAL-TIME ADAPTIVE TIMELINE</p>
+              <h3>Personalized Feed</h3>
+            </div>
+            <div class="live-pill"><span class="pill-dot"></span> LIVE FEED</div>
+          </div>
+
+          <div id="feedChangeNotice" class="feed-change-notice hidden">
+            <span class="notice-icon">⚡</span>
+            <span>FEED ALGORITHM RE-CALIBRATED TO YOUR INTERACTIONS</span>
+          </div>
+
+          <div id="feedPosts" class="feed-posts" aria-live="polite"></div>
+        </section>
+
+        <!-- OBSERVER TELEMETRY COLUMN -->
+        <aside class="observer-column">
+          <!-- INTEREST PROFILE CARD -->
+          <div class="observer-card">
+            <div class="card-header-row">
+              <div>
+                <p class="panel-kicker">REAL-TIME TELEMETRY</p>
+                <h3>INTEREST PROFILE</h3>
+              </div>
+              <span class="tiny-pill">LIVE SYNC</span>
+            </div>
+            <div id="interestList" class="interest-list"></div>
+          </div>
+
+          <!-- ANALYTICS METRICS GRID -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">👁️</span>
+              <span class="stat-label">VIEWED</span>
+              <strong id="statViewed">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">❤️</span>
+              <span class="stat-label">LIKES</span>
+              <strong id="statLikes">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⏭️</span>
+              <span class="stat-label">SKIPS</span>
+              <strong id="statSkips">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">💬</span>
+              <span class="stat-label">COMMENTS</span>
+              <strong id="statComments">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">🔁</span>
+              <span class="stat-label">SHARES</span>
+              <strong id="statShares">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⏱️</span>
+              <span class="stat-label">AVG WATCH</span>
+              <strong id="statWatch">0s</strong>
+            </div>
+          </div>
+
+          <!-- SYSTEM TRACE LOG -->
+          <div class="observer-card">
+            <p class="panel-kicker">DEEP ALGORITHM LOG</p>
+            <h3>SYSTEM TRACE</h3>
+            <div id="activityLog" class="activity-log"></div>
+          </div>
+
+          <!-- PERSONALIZATION METER -->
+          <div class="observer-card personalization-card">
+            <div class="card-header-row">
+              <p class="panel-kicker">DEEP LEARNING GAUGES</p>
+              <span id="personalizationValue" class="personalization-readout">0%</span>
+            </div>
+            <h3>PERSONALIZATION LEVEL</h3>
+            <div class="progress-track">
+              <span id="personalizationBar"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- COMPARISON SECTION -->
+    <section class="comparison-section reveal-on-scroll">
+      <div class="section-heading compact-heading">
+        <p class="panel-kicker">FEED DIVERGENCE</p>
+        <h3>SAME PLATFORM. DIFFERENT REALITY.</h3>
+        <p class="section-sub">Two users open the exact same app. After 10 interactions, their timelines share almost nothing in common.</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="user-compare card-surface">
+          <div class="compare-header">
+            <span class="user-pill user-a">USER A — TECH & GAMER</span>
+            <span class="profile-tag">ALGO FIT 94%</span>
+          </div>
+          <ul class="compare-list">
+            <li><span class="bullet neon">●</span> Next-Gen Graphics Engines</li>
+            <li><span class="bullet neon">●</span> AI Hardware Benchmarks</li>
+            <li><span class="bullet neon">●</span> Modular Synth & Audio Tech</li>
+            <li><span class="bullet neon">●</span> Esports Tournament Highlights</li>
+            <li><span class="bullet neon">●</span> Cyberpunk Game Dev Logs</li>
+          </ul>
+        </div>
+
+        <div class="user-compare card-surface">
+          <div class="compare-header">
+            <span class="user-pill user-b">USER B — FITNESS & MUSIC</span>
+            <span class="profile-tag cyan-tag">ALGO FIT 91%</span>
+          </div>
+          <ul class="compare-list">
+            <li><span class="bullet cyan">●</span> High-Intensity Interval Routines</li>
+            <li><span class="bullet cyan">●</span> Electronic Soundscape Production</li>
+            <li><span class="bullet cyan">●</span> Recovery & Sleep Biomarkers</li>
+            <li><span class="bullet cyan">●</span> Coastal Travel Vlogs</li>
+            <li><span class="bullet cyan">●</span> Acoustic Session Recordings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <p class="comparison-quote">“The code remains constant.<br /><span class="highlight-text">Your behavior creates the world you scroll through.</span>”</p>
+      </div>
+
+      <!-- BEFORE / AFTER INTERACTIVE SLIDER -->
+      <div class="before-after-panel">
+        <div class="before-after-header">
+          <div>
+            <p class="panel-kicker">LIVE INTERACTIVE COMPARISON</p>
+            <h4 class="slider-title">DRAG SLIDER TO SEE PROFILE SHIFT</h4>
+          </div>
+          <span class="drag-hint">↔ INTERACTIVE SLIDER</span>
+        </div>
+
+        <div class="before-after-slider-wrap">
+          <div id="beforePanel" class="before-panel">
+            <h4>BLAND INITIAL FEED</h4>
+            <ul>
+              <li>Gaming <strong>20%</strong></li>
+              <li>Technology <strong>20%</strong></li>
+              <li>Music <strong>20%</strong></li>
+              <li>Fitness <strong>20%</strong></li>
+            </ul>
+          </div>
+          <div id="afterPanel" class="after-panel">
+            <h4>PERSONALIZED ALGO FEED</h4>
+            <ul>
+              <li>Gaming <strong id="beforeAfterGaming">20%</strong></li>
+              <li>Technology <strong id="beforeAfterTech">20%</strong></li>
+              <li>Music <strong id="beforeAfterMusic">20%</strong></li>
+              <li>Fitness <strong id="beforeAfterFitness">20%</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <input
+          id="beforeAfterSlider"
+          class="before-after-range"
+          type="range"
+          min="0"
+          max="100"
+          value="55"
+          aria-label="Compare before and after feed profile"
+        />
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="education-section reveal-on-scroll">
+      <div class="section-heading">
+        <p class="panel-kicker">UNDER THE HOOD</p>
+        <h3>BEHAVIOR → DATA → PREDICTION → RECOMMENDATION</h3>
+      </div>
+
+      <div class="education-grid">
+        <article class="education-card card-surface">
+          <div class="card-num">01</div>
+          <p class="card-label">WHAT THE ALGORITHM SEES</p>
+          <ul class="card-bullets">
+            <li>Exact Watch & Dwell Time (ms)</li>
+            <li>Explicit Likes & Reactions</li>
+            <li>Shares & Outbound Clicks</li>
+            <li>Comments & Thread Expansions</li>
+            <li>Aggressive Skips & Fast Scrolls</li>
+            <li>Repeat Re-watches & Pauses</li>
+          </ul>
+        </article>
+
+        <article class="education-card card-surface">
+          <div class="card-num">02</div>
+          <p class="card-label">WHAT IT INFERS</p>
+          <ul class="card-bullets">
+            <li>Latent Interest Clusters</li>
+            <li>Subconscious Attention Triggers</li>
+            <li>Emotional Engagement Vectors</li>
+            <li>Dwell Probability Thresholds</li>
+            <li>Satiation & Boredom Limits</li>
+          </ul>
+        </article>
+
+        <article class="education-card card-surface">
+          <div class="card-num">03</div>
+          <p class="card-label">WHAT IT EXECUTING</p>
+          <ul class="card-bullets">
+            <li>Ranks Millions of Potential Posts</li>
+            <li>Optimizes Session Duration</li>
+            <li>Balances Novelty vs Routine</li>
+            <li>Tailors Hook Timing for Max Dopamine</li>
+            <li>Locks You Into Recommendation Loops</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATION LOOP SECTION -->
+    <section id="finalLoop" class="loop-section reveal-on-scroll">
+      <div class="section-heading">
+        <p class="panel-kicker">CIRCULAR FEEDBACK ENGINE</p>
+        <h3>THE RECOMMENDATION LOOP</h3>
+      </div>
+
+      <div class="loop-visual" aria-label="Recommendation loop diagram">
+        <div class="loop-center-ring"></div>
+        <div class="loop-node node-user"><span class="node-dot"></span>USER</div>
+        <div class="loop-node node-action"><span class="node-dot"></span>ACTION</div>
+        <div class="loop-node node-data"><span class="node-dot"></span>DATA</div>
+        <div class="loop-node node-algorithm"><span class="node-dot"></span>MODEL</div>
+        <div class="loop-node node-recommendation"><span class="node-dot"></span>FEED</div>
+        <div class="loop-node node-user-loop"><span class="node-dot pulse"></span>CORE LOOP</div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-step"><span>01</span> <strong>START</strong><br/>Equal base weights</div>
+        <div class="timeline-step"><span>02</span> <strong>FIRST ACTION</strong><br/>Long watch on Gaming</div>
+        <div class="timeline-step"><span>03</span> <strong>SIGNAL BOOST</strong><br/>Gaming score +8</div>
+        <div class="timeline-step"><span>04</span> <strong>RE-RANKING</strong><br/>Feed increases Gaming %</div>
+        <div class="timeline-step"><span>05</span> <strong>INTERACTION</strong><br/>Like & Share post</div>
+        <div class="timeline-step"><span>06</span> <strong>FEEDBACK LOOP</strong><br/>Algorithm reinforces topic</div>
+        <div class="timeline-step"><span>07</span> <strong>ECHO CHAMBER</strong><br/>Other topics suppressed</div>
+        <div class="timeline-step"><span>08</span> <strong>END STATE</strong><br/>Hyper-targeted reality</div>
+      </div>
+    </section>
+
+    <!-- ETHICS FOOTER -->
+    <footer class="ethics reveal-on-scroll">
+      <div class="ethics-card">
+        <div class="ethics-header">
+          <span class="ethics-badge">SIMULATION NOTICE</span>
+          <span>EDUCATIONAL PURPOSE ONLY</span>
+        </div>
+        <p>
+          This is an interactive simulation built to illustrate basic recommendation feedback loops. Real-world social algorithms use deep multi-modal neural networks, embedding spaces with thousands of dimensions, collaborative filtering, and continuous real-time graph updates.
+        </p>
+      </div>
+      <div class="developer-info" aria-label="Developer information">
+        <span class="developer-label">DEVELOPED BY</span>
+        <span class="team-name">TEAM TEE2</span>
+        <span>Ganesh B P</span>
+        <span>Dhanish Aadhithya G</span>
+      </div>
+    </footer>
+
+    <!-- EXPLANATION MODAL -->
+    <div id="explanationModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content">
+        <button id="closeModal" class="close-modal" type="button" aria-label="Close explanation">✕</button>
+        <p class="panel-kicker">ALGORITHM INSPECTOR</p>
+        <h4 id="whyTitle">Recommended because…</h4>
+        <p id="whyText"></p>
+        <div class="modal-footer">
+          <span class="modal-tag">BTS ENGINE AUDIT LOG</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL REVEAL OVERLAY -->
+    <div id="finalReveal" class="final-reveal hidden" aria-hidden="true">
+      <div class="final-panel">
+        <div class="final-glow"></div>
+        <p class="panel-kicker">PATTERN FULLY RECOGNIZED</p>
+        <h3>WE LEARNED YOUR PATTERN.</h3>
+
+        <div class="reveal-summary">
+          <div class="summary-box">
+            <p class="summary-label">Top Interest Signals:</p>
+            <ol id="strongestInterestsList" class="strongest-list"></ol>
+          </div>
+
+          <div class="summary-box">
+            <p class="summary-label">Telemetry Vector Count:</p>
+            <ul id="signalSummary" class="signal-summary"></ul>
+          </div>
+        </div>
+
+        <p class="reveal-headline">YOUR FEED IS NO LONGER RANDOM.</p>
+        <p class="reveal-tagline">Same platform. Different reality.</p>
+        <button id="seeHowItHappened" class="primary-button" type="button">
+          <span class="btn-glow"></span>
+          SEE HOW IT HAPPENED →
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

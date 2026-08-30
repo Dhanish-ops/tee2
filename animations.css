@@ -1,0 +1,177 @@
+/* ==========================================================================
+   BEHIND THE SCROLL — ULTRA-SMOOTH KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+/* Animated Background Particles */
+.particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent-neon);
+  border-radius: 50%;
+  animation: floatParticle linear infinite;
+  box-shadow: 0 0 10px var(--accent-neon);
+}
+
+.particle.cyan {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.particle.pink {
+  background: var(--accent-pink);
+  box-shadow: 0 0 10px var(--accent-pink);
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-100vh) translateX(var(--tx, 0px)); opacity: 0; }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Algorithm Core Animations */
+.algo-ring-outer {
+  transform-origin: center;
+  animation: spinClockwise 32s linear infinite;
+}
+
+.algo-ring-inner {
+  transform-origin: center;
+  animation: spinCounterClockwise 24s linear infinite;
+}
+
+.algo-core-center {
+  transform-origin: center;
+  animation: pulseCore 3s ease-in-out infinite;
+}
+
+.algo-particle {
+  transform-origin: 100px 100px;
+  animation: orbitParticles 14s linear infinite;
+}
+
+.algo-particle:nth-child(2) { animation-delay: 3.5s; }
+.algo-particle:nth-child(3) { animation-delay: 7s; }
+.algo-particle:nth-child(4) { animation-delay: 10.5s; }
+
+@keyframes spinClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinCounterClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes pulseCore {
+  0%, 100% { r: 38px; opacity: 0.85; filter: drop-shadow(0 0 12px var(--accent-neon)); }
+  50% { r: 44px; opacity: 1; filter: drop-shadow(0 0 28px var(--accent-cyan)); }
+}
+
+@keyframes orbitParticles {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Rail Signal Animation */
+.signal-rail {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-neon), transparent);
+  pointer-events: none;
+  animation: railPulse 3s ease-in-out infinite;
+}
+
+.rail-a { width: 140px; top: 30%; left: 24%; transform: rotate(24deg); }
+.rail-b { width: 160px; bottom: 32%; left: 30%; transform: rotate(-28deg); }
+.rail-c { width: 130px; bottom: 35%; right: 28%; transform: rotate(15deg); }
+
+@keyframes railPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+
+/* Reveal on Scroll Elements */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Post Entrance & Interaction FX */
+.post-card {
+  animation: cardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.post-card:nth-child(1) { animation-delay: 0.05s; }
+.post-card:nth-child(2) { animation-delay: 0.12s; }
+.post-card:nth-child(3) { animation-delay: 0.18s; }
+.post-card:nth-child(4) { animation-delay: 0.24s; }
+.post-card:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Floating Signal Particle Effect */
+.signal-particle {
+  position: fixed;
+  z-index: 2500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(12, 16, 23, 0.95);
+  border: 1px solid var(--border-glow);
+  color: var(--accent-neon);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  animation: floatSignal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatSignal {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -20px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -80px) scale(0.9); }
+}
+
+/* Modal Pop Animation */
+.modal-content {
+  animation: modalPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.92) translateY(18px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
